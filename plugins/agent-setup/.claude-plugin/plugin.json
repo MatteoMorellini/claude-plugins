@@ -1,0 +1,7 @@
+{
+  "name": "agent-setup",
+  "description": "Python architecture, typing, errors, security, code review, agent and tool design",
+  "author": {
+    "name": "Matteo Morellini"
+  }
+}

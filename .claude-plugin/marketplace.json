@@ -1,0 +1,19 @@
+{
+  "name": "morellini-plugins",
+  "description": "Matteo Morellini's rules for Python code, agents, scientific writing, figures and git",
+  "owner": {
+    "name": "Matteo Morellini"
+  },
+  "plugins": [
+    {
+      "name": "agent-setup",
+      "source": "./plugins/agent-setup",
+      "description": "Python architecture, typing, errors, security, code review, agent and tool design"
+    },
+    {
+      "name": "research-defaults",
+      "source": "./plugins/research-defaults",
+      "description": "Scientific writing, publication figures and git commit conventions"
+    }
+  ]
+}

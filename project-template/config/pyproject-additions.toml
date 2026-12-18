@@ -1,0 +1,39 @@
+# Add these sections to the repo's pyproject.toml.
+# Package names (app, app.api, ...) are placeholders: replace them with the repo's real packages.
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "N", "D", "G", "ANN", "UP"]
+ignore = [
+    "N801",    # UPPER_SNAKE enum classes are a house convention
+    "ANN401",  # explicit Any is allowed when commented (see typing rules)
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D", "ANN"]       # tests need neither docstrings nor full annotations
+"**/conftest.py" = ["D", "ANN"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.pyright]
+typeCheckingMode = "strict"
+reportMissingTypeStubs = false
+
+[tool.importlinter]
+root_package = "app"
+
+# Layers: higher layers may import lower ones, never the reverse.
+[[tool.importlinter.contracts]]
+name = "Layers"
+type = "layers"
+layers = ["app.api", "app.orchestrator", "app.engine", "app.core"]
+
+# Private modules: one contract per package that has a public API in its __init__.py.
+# Outside code may import `app.engine.exec` (the package), but not its submodules (_base, _config, ...).
+[[tool.importlinter.contracts]]
+name = "app.engine.exec is imported only through its public API"
+type = "protected"
+protected_modules = ["app.engine.exec.*"]
+allowed_importers = ["app.engine.exec"]
+# Legacy violations, to remove as they are fixed:
+# ignore_imports = ["app.api.routes -> app.engine.exec._base"]
