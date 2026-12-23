@@ -28,6 +28,7 @@ each of them to install it once.
 ## Layout
 
 - `plugins/<plugin>/skills/<skill>/SKILL.md`: the rules Claude loads. The only place they're edited.
+  `slides-to-notes` also has `references/` (loaded when it makes a visual), `scripts/` and `assets/`.
 - `docs/`: the human-readable guides. Each skill names the guide sections it derives from; change
   both together.
 - `project-template/`: per-project enforcement, no skills.

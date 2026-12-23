@@ -1,0 +1,116 @@
+<!doctype html>
+<!--
+  Working example for slides-to-notes: one parameter to explore, one process to step through.
+  Keep the shell (CSS, buttons, step logic, theme) and replace the parts marked REPLACE.
+  One self-contained file: no external scripts, fonts, images or network requests.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gradient descent: effect of the learning rate</title>
+<style>
+  /* Okabe-Ito colours, as in the scientific-figures skill; the lighter pair is for dark mode */
+  :root { --bg: #ffffff; --ink: #1f2328; --muted: #656d76; --line: #d0d7de; --main: #0072B2; --accent: #D55E00; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #191919; --ink: #e6e6e6; --muted: #9b9b9b; --line: #3d3d3d; --main: #56B4E9; --accent: #E69F00; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 12px; background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, sans-serif; }
+  main { max-width: 640px; margin: 0 auto; }
+  p { margin: 0 0 8px; }
+  svg { display: block; width: 100%; height: auto; }
+  svg text { fill: var(--muted); font-size: 18px; }
+  @media (max-width: 480px) { svg text { font-size: 26px; } }  /* the SVG shrinks, its labels shouldn't */
+  .controls { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-top: 8px; }
+  .controls label { display: flex; flex: 1 1 320px; gap: 8px; align-items: center; }
+  input[type=range] { flex: 1; min-width: 100px; accent-color: var(--main); }
+  output { min-width: 3em; font-variant-numeric: tabular-nums; }
+  button { min-height: 36px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+  button:disabled { opacity: .4; cursor: default; }
+  #state { min-height: 3em; margin-top: 8px; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<main>
+  <!-- REPLACE: a question the reader answers before touching the controls -->
+  <p><strong>Predict first:</strong> f(x) = x² has its minimum at 0. From which learning rate η does gradient descent stop reaching it?</p>
+  <svg id="plot" viewBox="0 0 640 300" role="img" aria-labelledby="state"></svg>
+  <div class="controls">
+    <!-- REPLACE: symbol as in the notes; a range that includes the case where behaviour changes -->
+    <label>η <input id="param" type="range" min="0.05" max="1.10" step="0.05" value="0.10"> <output id="value" for="param"></output></label>
+    <button id="back">Back</button>
+    <button id="step">Step</button>
+    <button id="play">Play</button>
+    <button id="reset">Reset</button>
+  </div>
+  <p id="state" aria-live="polite"></p>
+</main>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+
+// REPLACE: the model. Compute from the equation in the notes, never from hand-drawn values.
+const START = 2, LAST_STEP = 20, X_MAX = 3, Y_MAX = 9;
+const f = (x) => x * x;
+const gradient = (x) => 2 * x;
+function path(eta) {
+  const xs = [START];
+  for (let t = 0; t < LAST_STEP; t++) xs.push(xs[t] - eta * gradient(xs[t]));
+  return xs;
+}
+function verdict(eta) {
+  if (Math.abs(eta - 0.5) < 1e-9) return "It lands on the minimum in one step.";
+  if (Math.abs(eta - 1) < 1e-9) return "It jumps between 2 and −2 for ever.";
+  if (eta > 1) return "Each step overshoots by more than the last: it diverges.";
+  return eta < 0.5 ? "It approaches from one side." : "It overshoots, but each jump is smaller: it converges.";
+}
+
+// REPLACE: the drawing
+const px = (x) => 320 + (x / X_MAX) * 290;
+const py = (y) => 270 - (y / Y_MAX) * 255;
+function draw(eta, t) {
+  const xs = path(eta).slice(0, t + 1);
+  const visible = xs.filter((x) => Math.abs(x) <= X_MAX);
+  const curve = Array.from({ length: 121 }, (_, i) => -X_MAX + (i * X_MAX) / 60);
+  const points = (values) => values.map((x) => `${px(x)},${py(f(x))}`).join(" ");
+  const now = xs[t];
+  $("plot").innerHTML = `
+    <line x1="30" x2="610" y1="${py(0)}" y2="${py(0)}" stroke="var(--line)"/>
+    ${[-2, 0, 2].map((x) => `<text x="${px(x)}" y="290" text-anchor="middle">${x < 0 ? "−2" : x}</text>`).join("")}
+    <text x="606" y="290" text-anchor="end">x</text>
+    <text x="${px(-2.6)}" y="${py(8)}">f(x) = x²</text>
+    <polyline points="${points(curve)}" fill="none" stroke="var(--main)" stroke-width="2.5"/>
+    <polyline points="${points(visible)}" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 3"/>
+    ${visible.map((x) => `<circle cx="${px(x)}" cy="${py(f(x))}" r="3.5" fill="var(--accent)" opacity=".55"/>`).join("")}
+    ${Math.abs(now) <= X_MAX ? `<circle cx="${px(now)}" cy="${py(f(now))}" r="8" fill="var(--accent)"/>` : `<text x="320" y="24" text-anchor="middle">x has left the plot</text>`}`;
+  const shown = (Math.abs(now) < 0.0005 ? 0 : now).toFixed(3).replace("-", "−");
+  $("state").textContent = `Step ${t}: x = ${shown}. ${verdict(eta)}`;
+}
+
+// Shell: keep as it is
+let step = 0, timer = null;
+function render() {
+  const value = Number($("param").value);
+  $("value").textContent = value.toFixed(2);
+  $("back").disabled = step === 0;
+  $("step").disabled = step === LAST_STEP;
+  $("play").textContent = timer ? "Pause" : "Play";
+  draw(value, step);
+}
+function stop() { clearInterval(timer); timer = null; }
+function go(to) { step = Math.min(LAST_STEP, Math.max(0, to)); if (step === LAST_STEP) stop(); render(); }
+$("param").addEventListener("input", render);
+$("back").addEventListener("click", () => { stop(); go(step - 1); });
+$("step").addEventListener("click", () => { stop(); go(step + 1); });
+$("reset").addEventListener("click", () => { stop(); go(0); });
+$("play").addEventListener("click", () => {
+  if (timer) { stop(); render(); return; }
+  if (step === LAST_STEP) step = 0;
+  timer = setInterval(() => go(step + 1), 700);
+  render();
+});
+render();
+</script>
+</body>
+</html>
