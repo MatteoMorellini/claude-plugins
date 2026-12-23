@@ -5,7 +5,7 @@ Rules for Claude, packaged as plugins so they behave the same in chat, Cowork an
 | Plugin | Skills |
 |---|---|
 | `agent-setup` | typing-architecture, module-structure, error-handling, code-review, agent-tools, building-agents, security-practices |
-| `research-defaults` | scientific-writing, scientific-figures, git-commits |
+| `research-defaults` | scientific-writing, scientific-figures, git-commits, slides-to-notes |
 
 ## Install
 
