@@ -55,10 +55,10 @@ Compare each idea in the deck with the notes, then act on the relation:
 ```text
 # GOOD — the new idea lands in the existing section; the old sentence stays, with the conflict flagged
 ## L2 regularisation
-Adds (λ/2)‖w‖² to the loss, which shrinks weights towards zero. [L3, s. 12]
-L2 regularisation and weight decay are the same thing. [L3, s. 14]
-⚠ Conflict: L5 limits this to SGD. Under Adam the two are not equivalent, and AdamW applies the
-decay separately from the gradient step. [L5, s. 3]
+Adds (λ/2)‖w‖² to the loss, which shrinks weights towards zero.
+L2 regularisation and weight decay are the same thing.
+⚠ Conflict: the lecture on optimisers limits this to SGD. Under Adam the two are not equivalent, and
+AdamW applies the decay separately from the gradient step.
 
 # BAD — a second pile next to the first: L2 is explained twice and the conflict goes unnoticed
 ## Lecture 5 summary
@@ -69,28 +69,24 @@ decay separately from the gradient step. [L5, s. 3]
 
 ## Write to be understood
 
+**Load the `notes-style` skill before writing.** It sets how a concept is explained, how terms are
+defined, what emphasis means, how the page is organised and how recall questions are written. The rules
+here cover only what is specific to slides.
+
 Slides are prompts for a speaker, and the speaker is gone. The notes supply what was said between
-the bullets.
-
-**Each concept follows the same order**, skipping what it doesn't need:
-
-1. **The point**: one or two sentences that give the takeaway in plain words.
-2. **Why**: the problem it solves, or the mechanism that makes it true.
-3. **The precise form**: the equation or definition, with every symbol defined next to it.
-4. **An example or a figure** that makes it concrete.
-5. **Limits**: when it fails, and what it is easily confused with.
+the bullets: the mechanism, the conditions, the reason one line follows from another.
 
 ```text
 # GOOD — takeaway first, then the mechanism, the equation with its symbols, and a worked case
 ## Learning rate
 The learning rate sets how far each step of gradient descent moves. Steps that are too small make
-training slow; steps that are too large overshoot the minimum and can diverge. [L5, s. 2]
+training slow; steps that are too large overshoot the minimum and can diverge.
 
 x_{t+1} = x_t − η f′(x_t)
 
 Here x_t is the position at step t, f′(x_t) the gradient there, and η the learning rate.
 
-Added: for f(x) = x², each step multiplies x by 1 − 2η. Descent therefore converges only when
+For example, for f(x) = x², each step multiplies x by 1 − 2η. Descent therefore converges only when
 0 < η < 1, and the best choice, η = 0.5, reaches the minimum in one step.
 
 # BAD — the slide's bullets, copied: no mechanism, symbols undefined
@@ -100,28 +96,13 @@ Added: for f(x) = x², each step multiplies x by 1 − 2η. Descent therefore co
 - η too small → slow
 ```
 
-**Sentences:**
-
-- **Prose for reasoning, lists for parallel items.** "Because", "so" and "unless" are what a list of
-  fragments loses. Use a table to compare several things on the same attributes.
-- **Known first, new last.** A sentence starts from what the reader already has and ends on what it
-  adds. Define a term before using it.
-- **Subjects do things; verbs say what.** "The penalty shrinks the weights", not "a reduction of the
-  weights is obtained".
-- **One name per concept**, the one the notes already use. Mention a synonym once, where the term is
-  defined.
 - **Claims as strong as the source's.** "Often helps" on a slide doesn't become "improves".
-- **No filler.** Cut "it is important to note", "plays a crucial role", "in essence", and praise of
-  the topic. State the specific effect instead.
-- **Bold only for a term where it is defined.** Emphasis everywhere is emphasis nowhere.
-
-Keep the shortest version that still lets the user rebuild the idea. When the `scientific-writing`
-skill is available, its rules on sentences and claims apply here too.
-
-**Keep the sources distinguishable.** Cite every addition by deck and slide number, `[L5, s. 3]`.
-Explanations that aren't in the slides start with `Added:`, so the user can tell the lecturer's
-claims from the model's. If a slide doesn't say why, that is an open question or a marked addition.
-If a slide looks wrong, flag it; don't silently correct it.
+- **No labels and no slide references.** Slide content and your explanations merge into one text: no
+  `Added:`, no `[L5, s. 3]`, no "slide 12", also in captions, callouts and open questions. Where a
+  sentence has to point to the deck, as in a conflict, write "the lecture" or name its topic.
+- **Explain only what you are sure of**, because nothing marks your explanations. If a slide doesn't
+  say why and you aren't sure either, make it an open question. If a slide looks wrong, flag it; don't
+  silently correct it.
 
 ## Show what words can't
 
@@ -161,21 +142,21 @@ measured data by eye: invented points look like results. Crop the original inste
 **Making animations, interactives or new plots.** Read [references/visuals.md](references/visuals.md)
 first. It covers design, the template to start from, and the checks before publishing.
 
-**Captions** state what the visual shows, then how to read it, then where it comes from:
+**Captions** state what the visual shows, then how to read it:
 
 ```text
 # GOOD
 Validation loss reaches its minimum near epoch 20 and then rises while training loss keeps falling:
-the model has started to overfit. Blue: training; orange: validation. [L5, s. 3]
+the model has started to overfit. Blue: training; orange: validation.
 
-Added: gradient descent on f(x) = x² converges only below η = 1. Move η past 1, then press Step.
+Gradient descent on f(x) = x² converges only below η = 1. Move η past 1, then press Step.
 
-# BAD — names a topic; no reading, no source
+# BAD — names a topic; no conclusion, no reading
 Loss curves
 ```
 
-A slide's figure carries the slide's citation. A redrawn one starts with `Redrawn from [L5, s. 3]:`,
-and one that isn't in the deck starts with `Added:`.
+No caption carries a slide reference or says whether the figure was cropped, redrawn or newly made. It
+still says when a figure is schematic, simplified or uses invented values.
 
 ## Edit Notion safely
 
@@ -190,9 +171,9 @@ The page holds the user's own work, and some edits can't be fully undone.
   anything the user wrote, show the before and after and wait for a yes. This includes replacing a
   figure and fixing the style of old text.
 - **If the page comes back truncated**, fetch the missing blocks before deciding something is new.
-- **Follow the existing layout.** For a new subject: a two- or three-sentence overview, one heading
-  per concept in the order the ideas depend on each other, long derivations in toggles, callouts
-  only for conflicts, and `Open questions` and `Sources` at the end. Use real equation blocks.
+- **Follow the existing layout.** For a new subject, use the page structure in `notes-style`, with
+  concepts in the order they depend on each other and long derivations in toggles. Use real equation
+  blocks.
 - **Place visuals as real blocks**: upload images and insert them as image blocks; attach animations
   and interactives as `.html` files shown in an embed, never as a code block; write Mermaid diagrams
   as `mermaid` code blocks. Uploads can expire, so insert each one right after uploading it.
@@ -215,8 +196,9 @@ page is public, ask before adding the deck's figures: they are the lecturer's wo
 
 1. Every slide is integrated, already covered, deliberately left out, or listed as unreadable.
 2. Nothing is explained twice, and no existing text changed without approval.
-3. Every addition has a source, and everything not from the slides is marked, visuals included.
-4. Each new concept opens with its point, defines its symbols, and makes sense without the slides.
+3. Slide content and explanations read as one text: no `Added:` labels and no slide references, captions
+   included. The deck is listed under `Sources`.
+4. The new text passes the final check of `notes-style` and makes sense without the slides.
 5. Every visual answers a question, has a caption that states its conclusion, and was looked at
    before it was placed. Every animation and interactive was run and checked against a known case.
 6. The written page was fetched again and checked.
