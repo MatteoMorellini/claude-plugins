@@ -13,7 +13,7 @@
     {
       "name": "research-defaults",
       "source": "./plugins/research-defaults",
-      "description": "Scientific writing, publication figures, git commit conventions, notes style and notes from slides"
+      "description": "Scientific writing, publication figures, git commit conventions and study notes"
     }
   ]
 }

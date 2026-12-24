@@ -5,7 +5,7 @@ Rules for Claude, packaged as plugins so they behave the same in chat, Cowork an
 | Plugin | Skills |
 |---|---|
 | `agent-setup` | typing-architecture, module-structure, error-handling, code-review, agent-tools, building-agents, security-practices |
-| `research-defaults` | scientific-writing, scientific-figures, git-commits, notes-style, slides-to-notes |
+| `research-defaults` | scientific-writing, scientific-figures, git-commits, notes |
 
 ## Install
 
@@ -28,7 +28,7 @@ each of them to install it once.
 ## Layout
 
 - `plugins/<plugin>/skills/<skill>/SKILL.md`: the rules Claude loads. The only place they're edited.
-  `slides-to-notes` also has `references/` (loaded when it makes a visual), `scripts/` and `assets/`.
+  `notes` also has `references/` (loaded for a slide deck or a visual), `scripts/` and `assets/`.
 - `docs/`: the human-readable guides. Each skill names the guide sections it derives from; change
   both together.
 - `project-template/`: per-project enforcement, no skills.

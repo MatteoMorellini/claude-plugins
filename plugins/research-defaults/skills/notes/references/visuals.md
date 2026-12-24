@@ -73,4 +73,4 @@ the slider.
 
 If a check fails and can't be fixed, use a static figure. A wrong interactive is worse than none.
 
-<!-- Derived from docs/NOTES_GUIDE.md §5. Change both together. -->
+<!-- Derived from docs/NOTES_GUIDE.md §6. Change both together. -->
